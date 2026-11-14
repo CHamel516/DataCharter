@@ -1,6 +1,6 @@
 # CPE 2300 - Data Charter / Bar Graph
-# Comment-only RISC-V assembly planning scaffold
-# IMPORTANT: Write all assembly instructions yourselves.
+# RISC-V assembly planning scaffold — first checkpoint progress
+# Partial implementation: sample values and a loop to read them.
 #
 # DATA PLAN
 # - Define an array of five nonnegative integers.
@@ -26,3 +26,26 @@
 # - Increasing values: monotonically increasing bar heights.
 # - Maximum value: bar stays within the graph area.
 # - Check register preservation and return addresses.
+
+# CHECKPOINT PROGRESS: initialize and read five sample values
+# Graph drawing and scaling are still TODO.
+.data
+values: .word 2, 4, 6, 8, 10
+
+.text
+.globl main
+main:
+    la t0, values       # pointer to the first value
+    li t1, 5            # number of values to read
+
+read_values:
+    beqz t1, done       # stop after five values
+    lw t2, 0(t0)        # load current value
+    addi t0, t0, 4      # advance to next array entry
+    addi t1, t1, -1     # one fewer value remaining
+    j read_values
+
+done:
+    # TODO: scale values and draw bars in a future checkpoint
+    li a7, 10           # exit in RARS
+    ecall
