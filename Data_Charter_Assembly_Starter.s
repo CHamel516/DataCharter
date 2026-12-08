@@ -114,6 +114,7 @@ draw_baseline:
     add t0, t0, t1
     li t3, 10
     li t4, 160          # stop at x = 160   (was 170)
+    li t5, 1
 base_loop:
     bge t3, t4, base_done
     add t6, t0, t3      # address = row start + x
