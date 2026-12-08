@@ -73,28 +73,6 @@ scale_value:
 scale_done:
     ret
 
-# =========================================================================
-# draw_bar: TODO - draw one filled rectangle (one bar)
-#   Inputs:  a0 = x (left column), a1 = height in pixels, a2 = color
-#   Rules:   use ONLY t-registers and call nothing, so no stack is needed.
-#
-#   Setup:
-#     - t0 = baseline y = 120 (the bar stops just above this row)
-#     - t1 = top row y = 120 - height
-#     - t2 = framebuffer start = 0x20000000
-#     - t3 = WIDTH = 256
-#     - t4 = x + 20 = one past the last column (bars are 20 wide)
-#
-#   Outer loop (rows): while y < 120
-#     - start the column counter t5 at x
-#     Inner loop (columns): while column < x + 20
-#       - pixel address = 0x20000000 + y*WIDTH + column   (use mul, add)
-#       - store the color byte there with sb
-#       - column = column + 1
-#     - after the row is done: y = y + 1
-#   When y reaches 120, ret.
-#   (height 0 -> top row is already 120, so nothing is drawn)
-# =========================================================================
 # draw_bar: draw one filled rectangle.
 #   a0 = x, a1 = height, a2 = color
 # Uses only t-registers and calls nothing, so no stack needed.
@@ -143,12 +121,3 @@ base_loop:
     j base_loop
 base_done:
     ret
-# =========================================================================
-# draw_baseline: TODO (add-on 1) - white line under the bars
-#   - Row address = 0x20000000 + 120*WIDTH  (the baseline row)
-#   - Loop x from 10 up to 169:
-#       - store color 1 (white) at row address + x with sb
-#   - Uses only t-registers, so no stack needed. ret when done.
-# =========================================================================
-draw_baseline:
-    ret                 # placeholder so the program still assembles
