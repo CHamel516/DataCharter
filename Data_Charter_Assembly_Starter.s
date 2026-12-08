@@ -19,6 +19,8 @@ colors: .word 2, 3, 4, 5, 6         # add-on 2: one color per bar
 main:
     jal ra, draw_graph      # draw all five bars
     jal ra, draw_baseline   # add-on 1: line under the bars
+    li t0, 0x21001008       # PRESENT: show the finished frame on the monitor
+    sw t0, 0(t0)
     li a7, 10               # exit
     ecall
 
